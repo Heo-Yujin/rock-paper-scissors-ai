@@ -7,23 +7,28 @@ import base64
 from io import BytesIO
 
 # Flask
+from flask import Flask
+
 app = Flask(__name__)
 
-# 경로 설정
+# 프로젝트 기본 경로
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# 모델 경로
 MODEL_PATH = os.path.join(BASE_DIR, "rps_model.keras")
 
+# 업로드 폴더 경로
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
 
+# 폴더가 없으면 자동 생성
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+# Flask 업로드 설정
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 # 모델 불러오기
 model = load_model(MODEL_PATH)
 
-# 학습 순서와 동일해야 합니다.
 CLASS_NAMES = ["보", "바위", "가위"]
 
 IMG_SIZE = (128, 128)
