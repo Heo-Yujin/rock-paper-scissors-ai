@@ -1,0 +1,17 @@
+body{
+    background:#f5f5f5;
+}
+
+.card{
+    max-width:900px;
+    margin:auto;
+}
+
+video{
+    border:2px solid #ccc;
+    border-radius:10px;
+}
+
+img{
+    max-width:100%;
+}
